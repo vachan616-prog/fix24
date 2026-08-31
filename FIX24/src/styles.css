@@ -1,0 +1,1122 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-main: #fbfaf5;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --brand-amber: #f59e0b;
+  --brand-amber-light: #fef3c7;
+  --brand-mint: #10b981;
+  --brand-mint-light: #ecfdf5;
+  --brand-dark: #0f172a;
+  --brand-border: #e2e8f0;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 8px;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Space Grotesk', var(--font-sans);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================= SHELL & LAYOUT ================= */
+.fix24-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.fix24-sidebar {
+  width: 270px;
+  background-color: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 20;
+}
+
+.fix24-sidebar-caption {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: #94a3b8;
+  margin: 20px 0 10px 10px;
+}
+
+.fix24-brand {
+  text-decoration: none;
+  display: block;
+}
+
+.fix24-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fix24-logo-badge {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border: 1.5px solid rgba(245, 158, 11, 0.4);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fix24-logo-badge:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+  border-color: #f59e0b;
+}
+
+.fix24-logo-badge::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: rotate(45deg);
+  animation: logo-shimmer 4s infinite linear;
+}
+
+@keyframes logo-shimmer {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) rotate(45deg); }
+}
+
+.fix24-logo-text {
+  font-family: var(--font-heading);
+  line-height: 1;
+}
+
+.fix24-logo-main {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+}
+
+.fix24-logo-fix {
+  color: #0f172a;
+  font-weight: 900;
+}
+
+.fix24-logo-24 {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  margin-left: 1px;
+}
+
+.fix24-logo-tag {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fix24-live-badge {
+  font-size: 10px;
+  font-weight: 800;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fix24-live-pulse {
+  width: 6px;
+  height: 6px;
+  background-color: #10b981;
+  border-radius: 50%;
+  animation: pulse-dot 1.5s infinite;
+}
+
+/* Personalized Cards */
+.fix24-welcome-bar {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.fix24-welcome-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 250px;
+  height: 100%;
+  background: radial-gradient(circle at 100% 50%, rgba(245, 158, 11, 0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.fix24-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.fix24-kpi-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
+.fix24-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  border-color: #cbd5e1;
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.9); opacity: 0.8; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.9); opacity: 0.8; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.fix24-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fix24-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.fix24-nav-link:hover {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.fix24-nav-link.active {
+  background-color: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.fix24-side-bottom {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.fix24-side-tip {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  padding: 12px;
+  font-size: 11px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.fix24-side-tip strong {
+  color: #0f172a;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.fix24-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.fix24-content {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 28px;
+}
+
+@media (max-width: 900px) {
+  .fix24-sidebar {
+    display: none;
+  }
+  .fix24-content {
+    padding: 16px 18px 80px 18px;
+  }
+}
+
+/* ================= HEADER TOPBAR ================= */
+.fix24-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.fix24-kicker {
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #d97706;
+}
+
+.fix24-muted {
+  color: #64748b;
+}
+
+/* ================= MOBILE BOTTOM NAV ================= */
+.fix24-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .fix24-mobile-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    padding: 8px 12px 12px 12px;
+    z-index: 50;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+  }
+
+  .fix24-mobile-nav a,
+  .fix24-mobile-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748b;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .fix24-mobile-nav a.active,
+  .fix24-mobile-nav button.active {
+    color: #f59e0b;
+    font-weight: 700;
+  }
+}
+
+/* ================= HERO & GRIDS ================= */
+.fix24-grid-hero {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .fix24-grid-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fix24-hero {
+  background: linear-gradient(135deg, #fffbeb 0%, #ffffff 60%, #fef3c7 100%);
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.08);
+}
+
+.fix24-hero-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.fix24-hero-stat b {
+  color: #f59e0b;
+}
+
+.fix24-h1 {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  margin: 12px 0 10px 0;
+}
+
+@media (min-width: 768px) {
+  .fix24-h1 {
+    font-size: 42px;
+  }
+}
+
+.fix24-h2 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0f172a;
+}
+
+.fix24-h3 {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ================= CARDS ================= */
+.fix24-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.fix24-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -4px rgba(15, 23, 42, 0.08);
+  border-color: #cbd5e1;
+}
+
+.fix24-live-card {
+  padding: 28px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  border: 1.5px solid #e2e8f0;
+}
+
+.fix24-live-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.fix24-live-icon {
+  width: 44px;
+  height: 44px;
+  background: #f1f5f9;
+  color: #0f172a;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fix24-progress-line {
+  height: 6px;
+  background: #f1f5f9;
+  border-radius: 999px;
+  margin: 10px 0 8px 0;
+  overflow: hidden;
+}
+
+.fix24-progress-line span {
+  display: block;
+  height: 100%;
+  width: 58%;
+  background: linear-gradient(90deg, #f59e0b, #10b981);
+  border-radius: 999px;
+}
+
+.fix24-progress-dots {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.fix24-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 10px;
+  margin-bottom: 14px;
+}
+
+.fix24-text-link {
+  color: #d97706;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.fix24-text-link:hover {
+  text-decoration: underline;
+}
+
+/* ================= STEP ROW ================= */
+.fix24-step-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .fix24-step-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .fix24-step-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fix24-step {
+  padding: 22px;
+  background: #ffffff;
+  position: relative;
+}
+
+.fix24-step-num {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 800;
+  color: #e2e8f0;
+  margin-bottom: 6px;
+}
+
+.fix24-step p {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.fix24-step-arrow {
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #cbd5e1;
+  z-index: 2;
+}
+
+@media (max-width: 900px) {
+  .fix24-step-arrow {
+    display: none;
+  }
+}
+
+/* ================= PROBLEM CALLOUT BAND ================= */
+.fix24-problem-band {
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 26px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .fix24-problem-band {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.fix24-problem-band strong {
+  font-size: 16px;
+  color: #f8fafc;
+  display: block;
+}
+
+.fix24-problem-band p {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+/* ================= BUTTONS ================= */
+.fix24-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  outline: none;
+}
+
+.fix24-btn:active {
+  transform: scale(0.98);
+}
+
+.fix24-btn-primary {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+.fix24-btn-primary:hover {
+  background-color: #1e293b;
+}
+
+.fix24-btn-sun {
+  background-color: #f59e0b;
+  color: #0f172a;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+}
+
+.fix24-btn-sun:hover {
+  background-color: #d97706;
+  color: #ffffff;
+}
+
+.fix24-btn-mint {
+  background-color: #10b981;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+}
+
+.fix24-btn-mint:hover {
+  background-color: #059669;
+}
+
+.fix24-btn-soft {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.fix24-btn-soft:hover {
+  background-color: #e2e8f0;
+}
+
+.fix24-btn-danger {
+  background-color: #f43f5e;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(244, 63, 94, 0.25);
+}
+
+.fix24-btn-danger:hover {
+  background-color: #e11d48;
+}
+
+.fix24-btn-outline {
+  background-color: transparent;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.fix24-btn-outline:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+
+/* ================= CHIPS ================= */
+.fix24-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.fix24-chip-sun {
+  background-color: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.fix24-chip-mint {
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.fix24-chip-danger {
+  background-color: #ffe4e6;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+}
+
+.fix24-chip-default {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+/* ================= INPUTS & FORMS ================= */
+.fix24-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fix24-input {
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.fix24-input:focus {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+.fix24-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+/* ================= BOOKING WIZARD ================= */
+.fix24-book-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .fix24-book-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fix24-stepper {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 16px;
+}
+
+.fix24-stepper-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.fix24-stepper-item span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+.fix24-stepper-item.active {
+  color: #0f172a;
+}
+
+.fix24-stepper-item.active span {
+  background: #f59e0b;
+  color: #0f172a;
+}
+
+.fix24-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.fix24-choice {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.fix24-choice:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.fix24-choice.selected {
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+
+.fix24-confirm-mark {
+  width: 60px;
+  height: 60px;
+  background: #ecfdf5;
+  color: #059669;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px auto;
+}
+
+/* ================= TRACK REPAIR TIMELINE ================= */
+.fix24-track-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .fix24-track-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fix24-track-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.fix24-timeline-item {
+  display: flex;
+  gap: 16px;
+  position: relative;
+}
+
+.fix24-timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 30px;
+  bottom: -16px;
+  width: 2px;
+  background: #e2e8f0;
+}
+
+.fix24-timeline-item.done:not(:last-child)::before {
+  background: #10b981;
+}
+
+.fix24-timeline-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  shrink: 0;
+  z-index: 2;
+}
+
+.fix24-timeline-item.done .fix24-timeline-icon {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.fix24-timeline-item.current .fix24-timeline-icon {
+  background: #f59e0b;
+  color: #0f172a;
+}
+
+.fix24-tech-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.fix24-rating {
+  font-size: 11px;
+  font-weight: 700;
+  color: #d97706;
+}
+
+/* ================= BOSS ADMIN STYLES ================= */
+.fix24-admin-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.fix24-admin-nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.fix24-admin-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.fix24-admin-tab:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.fix24-admin-tab.active {
+  background: #0f172a;
+  color: #fbbf24;
+  border-color: #0f172a;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.fix24-service-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fix24-service-pill:hover {
+  background: #f8fafc;
+}
+
+.fix24-service-pill.active {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+  font-weight: 700;
+}
+
+/* ================= MODAL & TOAST ================= */
+.fix24-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.fix24-modal-content {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  animation: modalScale 0.2s ease-out;
+}
+
+.fix24-modal-header {
+  padding: 18px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fix24-modal-close {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.fix24-modal-close:hover {
+  color: #0f172a;
+  background: #f1f5f9;
+}
+
+.fix24-modal-body {
+  padding: 24px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalScale {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.fix24-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 999px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  z-index: 120;
+  animation: toastSlide 0.25s ease-out;
+}
+
+@keyframes toastSlide {
+  from { transform: translate(-50%, 20px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
+
+/* ================= FLOATING ACTION HUB ================= */
+.fix24-floating-hub {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 80;
+}
+
+@media (max-width: 900px) {
+  .fix24-floating-hub {
+    bottom: 72px;
+    right: 16px;
+  }
+}
+
+.fix24-float-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fix24-float-btn:hover {
+  transform: scale(1.05);
+}
+
+.fix24-float-sos {
+  background: #f43f5e;
+  color: #ffffff;
+}
+
+.fix24-float-wa {
+  background: #25d366;
+  color: #ffffff;
+}
+
+.fix24-reveal {
+  animation: fadeIn 0.3s ease-out;
+}
